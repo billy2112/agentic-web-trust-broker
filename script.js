@@ -15,6 +15,7 @@ class TrustBrokerPage {
       seedSites: SEED_SITES,
       selectedUrl: '',
       lastReport: null,
+      reportCache: new Map(),
       focusedCheck: null,
       attestations: new Map(),
       backendUrl: localStorage.getItem('tb_backend_url') || BACKEND_DEFAULT,
@@ -68,6 +69,7 @@ class TrustBrokerPage {
     this.state.selectedUrl = url;
     const report = await runChecks(url);
     this.state.lastReport = report;
+    this.state.reportCache.set(url, report);
     return { ok: true, report };
   }
 
@@ -141,7 +143,7 @@ class TrustBrokerPage {
       } catch (e) { /* fall through */ }
     }
     // client-side score: verification 60% + attestations 40%
-    const report = this.state.lastReport && this.state.lastReport.url === siteUrl ? this.state.lastReport : null;
+    const report = this.state.reportCache.get(siteUrl) || (this.state.lastReport && this.state.lastReport.url === siteUrl ? this.state.lastReport : null);
     let verScore = 0;
     if (report) {
       const checks = report.checks || [];
