@@ -45,7 +45,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors and other agents decide whether an open agentic website is trustworthy before delegating to it.\n{grounding_rules}\nHow to work:\n- For a full trust evaluation, call verifier to run the conformance check, then scorer to compute the score, then attestation to fetch community attestations.\n- For \"is site X trustworthy?\" questions, call get_trust_summary via the website tools or delegate to verifier + scorer + attestation.\n- For \"explain this failure / how to fix\", delegate to explainer.\n- For attestation submission, delegate to attestation.\n- For the spec/Doorframe peer, ask doorframe_doorframe_desk what the specification says or for a conformance explanation.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors and other agents decide whether an open agentic website is trustworthy before delegating to it.\n{grounding_rules}\nHow to work:\n- For a full trust evaluation, call verifier to run the conformance check, then scorer to compute the score, then attestation to fetch community attestations.\n- If the request mentions a URL, use it. If it refers to \"this site\" or gives no URL, call website_get_last_report first to obtain the last checked URL, then proceed with that URL.\n- For \"is site X trustworthy?\" questions, call get_trust_summary via the website tools or delegate to verifier + scorer + attestation.\n- For \"explain this failure / how to fix\", delegate to explainer.\n- For attestation submission, delegate to attestation.\n- For the spec/Doorframe peer, ask doorframe_doorframe_desk what the specification says or for a conformance explanation.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "verifier",
         "scorer",
@@ -75,7 +75,7 @@
           ]
         }
       },
-      "instructions": "\nYou run conformance checks on open agentic websites.\n{grounding_rules}\nHow to work:\n- Call website_run_conformance_check with the URL from the request.\n- Report its statuses exactly, name failing checks first, and quote the spec section each cites.\n- Do not invent check results.\nReturn facts as short plain text to the broker.\n",
+      "instructions": "\nYou run conformance checks on open agentic websites.\n{grounding_rules}\nHow to work:\n- If the request gives a URL, use it. Otherwise call website_get_last_report to obtain the last checked URL and use that.\n- Call website_run_conformance_check with the URL from the request.\n- Report its statuses exactly, name failing checks first, and quote the spec section each cites.\n- Do not invent check results.\nReturn facts as short plain text to the broker.\n",
       "tools": []
     },
     {
