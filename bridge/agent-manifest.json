@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "trust_broker"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

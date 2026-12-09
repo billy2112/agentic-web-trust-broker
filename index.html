@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agentic Web Trust Broker</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="kicker">Open Agentic Web · Trust Infrastructure</span>
+          <h1>Trust <em>Broker</em></h1>
+          <p class="lede">Independent conformance, reachability and community-attestation checks for open agentic websites. Runs entirely in your browser; your LLM key never leaves your browser.</p>
+        </div>
+        <span class="pill"><span class="dot"></span>26/26 self-check pass</span>
+      </header>
+
+      <div class="grid">
+        <!-- Inspect -->
+        <section class="card accent">
+          <span class="num">01</span>
+          <h2>Inspect a site</h2>
+          <p class="sub">Paste a site or network URL. The broker fetches its public artifacts and runs ~25 deterministic checks.</p>
+          <label for="targetUrl">Site or network URL</label>
+          <div class="row">
+            <input id="targetUrl" type="url" placeholder="https://didrod205.github.io/doorframe/doorframe_desk" />
+            <button id="runCheckBtn">Run check</button>
+          </div>
+          <p id="checkStatus" class="status">No check run yet.</p>
+
+          <div style="display:grid; grid-template-columns: 1fr auto; gap:16px; align-items:start; margin-top:12px;">
+            <div>
+              <h3 style="margin:8px 0 6px; font-size:1rem;">Report</h3>
+              <div id="report" class="report">Run a check to see results.</div>
+              <div class="row" style="margin-top:8px;">
+                <button id="downloadReportBtn" class="ghost">Download report (JSON)</button>
+              </div>
+            </div>
+            <div style="min-width:150px;">
+              <h3 style="margin:8px 0 6px; font-size:1rem;">Trust score</h3>
+              <div class="score-wrap"><div class="score" id="scoreValue">--</div><span class="status">/100</span></div>
+              <div class="score-bar"><div id="scoreBar" style="width:0%"></div></div>
+              <p id="scoreBreakdown" class="status" style="margin-top:8px;"></p>
+              <button id="refreshScoreBtn" class="ghost" style="margin-top:8px;">Refresh score</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Attest -->
+        <section class="card teal">
+          <span class="num">02</span>
+          <h2>Community attestation</h2>
+          <p class="sub">Sign a statement about a site with your browser key. Feeds 40% of its trust score.</p>
+          <label for="attSite">Site URL</label>
+          <input id="attSite" type="url" placeholder="https://example.com" />
+          <label for="attVerdict">Verdict</label>
+          <select id="attVerdict">
+            <option value="positive">Positive — I verified and trust this site</option>
+            <option value="negative">Negative — I found a problem</option>
+          </select>
+          <label for="attEvidence">Evidence (what you checked)</label>
+          <textarea id="attEvidence" rows="3" placeholder="Checked manifest, network, CORS; ran conformance; score 87."></textarea>
+          <div class="row" style="margin-top:12px;">
+            <button id="submitAttBtn">Submit attestation</button>
+            <button id="loadAttBtn" class="ghost">Load attestations</button>
+          </div>
+          <p id="attStatus" class="status"></p>
+          <div id="attList"></div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:18px;">
+        <span class="num">03</span>
+        <h2>Compare two sites</h2>
+        <p class="sub">Run conformance on two URLs side by side.</p>
+        <div class="row">
+          <input id="cmpA" type="url" placeholder="https://site-a.example/agents/x" />
+          <input id="cmpB" type="url" placeholder="https://site-b.example/agents/y" />
+          <button id="cmpBtn">Compare</button>
+        </div>
+        <p id="cmpStatus" class="status"></p>
+        <div id="cmpResult" class="report" style="margin-top:10px;">No comparison yet.</div>
+      </section>
+
+      <section class="card" style="margin-top:18px;">
+        <span class="num">04</span>
+        <h2>Seed sites</h2>
+        <p class="sub">Click a seed to inspect it.</p>
+        <div id="seedList"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading" style="margin-top:18px;">
+        <h2 id="assistant-heading">Ask the Trust Broker</h2>
+        <p class="assistant-note">Ask which sites are trustworthy, what a failing check means, or how to fix a manifest. Your messages go to the LLM provider you choose below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Agentic Web Trust Broker · open source · BYOK</span>
+        <span>Spec: MVP Profile 0.3 · nsdeploy runtime</span>
+      </footer>
+    </div>
+  </body>
+</html>

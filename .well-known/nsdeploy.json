@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trust_broker",
+      "front_man": "broker",
+      "aliases": [
+        "trust_broker",
+        "broker"
+      ],
+      "url": "trust_broker"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

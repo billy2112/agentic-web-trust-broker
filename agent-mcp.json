@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "trust_broker",
+  "front_man": "broker",
+  "available": false,
+  "reason": "Static site on GitHub Pages; no public MCP facade."
+}

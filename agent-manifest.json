@@ -1,0 +1,70 @@
+{
+  "brand": "Agentic Web Trust Broker",
+  "networks": [
+    {
+      "name": "trust_broker",
+      "front_man": "broker",
+      "hocon": "./trust_broker.network.json",
+      "description": "Independent conformance, reachability and community-attestation checks for open agentic websites.",
+      "tags": ["trust", "verification", "discovery", "agentic-web"],
+      "sample_queries": [
+        "Is https://didrod205.github.io/doorframe/doorframe_desk trustworthy?",
+        "Run a conformance check on https://example.com/agents/foo and explain the failures.",
+        "What attestations exist for https://example.com?",
+        "Compute the trust score for https://didrod205.github.io/doorframe/doorframe_desk."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://localhost:8787/api",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": ["https://didrod205.github.io"],
+  "peer_policy": {
+    "mode": "allowlist",
+    "deny_origins": [],
+    "note": "Peer sites are contacted only after the visitor approves the origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trust_broker",
+    "front_man": "broker",
+    "available": false,
+    "reason": "Static site on GitHub Pages; no public MCP facade."
+  },
+  "theme": { "primary": "#1f4e79" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "trust_broker", "front_man": "broker", "aliases": ["trust_broker", "broker"], "url": "trust_broker" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "run_conformance_check",
+      "get_last_report",
+      "focus_check",
+      "list_seed_sites",
+      "submit_attestation",
+      "get_attestations",
+      "get_score",
+      "get_trust_summary",
+      "set_backend_url"
+    ]
+  }
+}
