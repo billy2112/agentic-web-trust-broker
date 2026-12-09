@@ -16,7 +16,7 @@
     }
   ],
   "llm_router": {
-    "base_url": "http://localhost:8787/api",
+    "base_url": "https://trust-broker-api.trust-broker.workers.dev/api",
     "mock": false,
     "publisher_funded": true,
     "byok_router": "https://openrouter.ai/api/v1"

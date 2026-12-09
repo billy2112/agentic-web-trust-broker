@@ -1,0 +1,6 @@
+- status [ref=e1]:
+  - paragraph [ref=e18]:
+    - text: Loading dashboard
+    - generic [aria-hidden] [ref=e19]:
+      - generic [ref=e20]: .
+      - generic [ref=e21]: .
