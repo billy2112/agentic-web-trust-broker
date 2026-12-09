@@ -5,3 +5,6 @@ node_modules/
 .wrangler/
 .playwright-mcp/
 snapshot_*.yml
+
+demo.mp4
+demo-steps.yaml
